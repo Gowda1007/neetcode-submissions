@@ -1,0 +1,19 @@
+class Solution {
+    public List<List<String>> groupAnagrams(String[] strs) {
+        Map<String, List<String>> map = new HashMap<>();
+        int[] count = new int[26];
+        for(String s : strs){
+            Arrays.fill(count,0);
+            for(int i =0; i<s.length(); i++){
+                count[s.charAt(i) - 'a']++;
+            }
+
+            StringBuilder key = new StringBuilder(52);
+            for(int c: count){
+                key.append('#').append(c);
+            }
+            map.computeIfAbsent(key.toString(), k->new ArrayList<>()).add(s);
+        }
+        return new ArrayList<>(map.values());
+    }
+}
